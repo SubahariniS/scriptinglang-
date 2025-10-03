@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Digit Validator</title>
+</head>
+<body>
+  <h2>4-Digit Validator</h2>
+  <input type="text" id="numInput" placeholder="Enter 4 digits" maxlength="4">
+  <p id="message"></p>
+  <script>
+    const input = document.getElementById("numInput");
+    const message = document.getElementById("message");
+
+    input.addEventListener("input", () => {
+      const num = input.value.trim();
+
+      if (!/^\d{0,4}$/.test(num)) {
+        message.textContent = "Only digits allowed.";
+        return;
+      }
+
+      if (num.length < 4) {
+        message.textContent = "Enter 4 digits.";
+        return;
+      }
+
+      if (num[0] === "0") {
+        message.textContent = "First digit cannot be zero.";
+        return;
+      }
+
+      let ascending = true;
+      for (let i = 0; i < num.length - 1; i++) {
+        if (num[i] >= num[i + 1]) {
+          ascending = false;
+          break;
+        }
+      }
+      message.textContent = ascending ? "Valid number!" : "Digits must be in ascending order.";
+    });
+  </script>
+</body>
+</html>

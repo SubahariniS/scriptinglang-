@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course Registration</title>
+</head>
+<body>
+
+<h2>Course Registration</h2>
+
+<form id="regForm">
+  <label>Student Name:</label><br>
+  <input type="text" id="studentName"><br><br>
+
+  <label>Student ID:</label><br>
+  <input type="text" id="studentID"><br><br>
+
+  <label>Select Course:</label><br>
+  <select id="course">
+    <option value="">--Select--</option>
+    <option value="PY101">PY101 - Python Basics</option>
+    <option value="JS101">JS101 - JavaScript Essentials</option>
+  </select><br><br>
+
+  <button type="submit">Register</button>
+</form>
+
+<p id="message"></p>
+
+<h3>Available Courses</h3>
+<p>PY101 - Seats Left: <span id="cap-PY101">3</span></p>
+<p>JS101 - Seats Left: <span id="cap-JS101">2</span></p>
+
+<script>
+  let seats = { PY101: 3, JS101: 2 };
+
+  document.getElementById("regForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let name = document.getElementById("studentName").value.trim();
+    let id = document.getElementById("studentID").value.trim();
+    let course = document.getElementById("course").value;
+    let msg = document.getElementById("message");
+
+    if (!name || !id || !course) {
+      msg.textContent = "⚠ Please fill all fields.";
+      msg.style.color = "red";
+      return;
+    }
+    if (seats[course] <= 0) {
+      msg.textContent = "⚠ No seats left for " + course;
+      msg.style.color = "red";
+      return;
+    }
+
+    seats[course]--;
+    document.getElementById("cap-" + course).textContent = seats[course];
+    msg.textContent = "Registered successfully for " + course;
+    msg.style.color = "green";
+    document.getElementById("regForm").reset();
+  });
+</script>
+
+</body>
+</html>
